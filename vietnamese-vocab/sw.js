@@ -1,7 +1,7 @@
 // Offline copy of this page. The list of files and their SHA-256 is precache.json; VERSION changes with it
 // (web/build_manifest.py writes both), so a new version is noticed. A file with the wrong hash cancels the update.
 // Only caches named p036-* are touched. A waiting version takes over only when the page asks (the learner taps "更新").
-const VERSION = '37520954ddf3';
+const VERSION = 'c1c9d67fa0b6';
 const CACHE = `p036-${VERSION}`;
 
 async function sha256(buffer) {

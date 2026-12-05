@@ -94,7 +94,7 @@ app.hasVoice = () => app.speaker.available && !!app.voiceState.voice;
 function setupViewport() {
   const vv = window.visualViewport;
   if (!vv) return;
-  // Keeps the answer buttons above the on-screen keyboard. iOS Safari (measured on iOS 26, keyboard up): innerHeight 517,
+  // Keeps the answer buttons above the on-screen keyboard. iOS Safari (measured in the iOS Simulator, Safari 27, keyboard up): innerHeight 517,
   // visualViewport height 363 and offsetTop 182, and the buttons sat at 435 to 517 in the same box the visible area starts in,
   // so offsetTop must not be subtracted. Chrome on Android shrinks the page itself (interactive-widget=resizes-content), so
   // the difference is 0 there. When zoomed in, the bar is left alone.

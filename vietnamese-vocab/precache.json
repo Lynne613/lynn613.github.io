@@ -1,5 +1,5 @@
 {
- "version": "37520954ddf3",
+ "version": "c1c9d67fa0b6",
  "files": [
   {
    "url": "about.html",
@@ -43,7 +43,7 @@
   },
   {
    "url": "js/app.js",
-   "sha256": "eb5a9b281aff00ed13b8986941f2fcc270cca0089127834a5130758ca1160b31"
+   "sha256": "af08f4b40bb7e8812ab36d0945523b18e873ab20a46c7044b7ce09cc7146e6c1"
   },
   {
    "url": "js/day.js",
