@@ -1,0 +1,17 @@
+{
+  "id": "/vietnamese-vocab/",
+  "name": "Nhớ từ · 越南語單字",
+  "short_name": "Nhớ từ",
+  "description": "越南語單字的複習網頁，用瀏覽器內建語音朗讀。",
+  "lang": "zh-Hant-TW",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f6f5",
+  "theme_color": "#f4f6f5",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

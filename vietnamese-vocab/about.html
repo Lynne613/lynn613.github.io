@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; style-src 'self'; script-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>關於 · Nhớ từ 越南語單字</title>
+<meta name="description" content="Nhớ từ 越南語單字網頁的限制、隱私、資料來源和授權。">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main class="page about">
+  <header class="topbar"><a class="btn ghost" href="./">回到練習</a></header>
+  <header class="brand"><b lang="vi">Nhớ từ</b><span>越南語單字・河內北音</span></header>
+  <h1>關於這個網頁</h1>
+
+  <section class="panel stack">
+    <h2>這是什麼</h2>
+    <p>給華語母語者的越南語單字複習網頁：A1、A2、B1（估計）共 2,500 個詞，用瀏覽器內建的語音朗讀，依記憶模型排每天要複習的卡。</p>
+    <p>每天先複習到期的卡，再學新詞。新詞先猜、再看介紹，然後聽音選意思；之後依你答得記不記得，排下一次複習的日子。一天從凌晨 4 點開始算。</p>
+  </section>
+
+  <section class="panel stack">
+    <h2>限制</h2>
+    <ul class="stack">
+      <li>等級是依詞頻和日常主題估計的 A1、A2、B1，不是官方 CEFR 詞表。</li>
+      <li>中文意思和例句多半是 AI（Claude）草稿，還沒給母語者看過。每個詞會標示。</li>
+      <li>漢字由 Claude 逐一判斷，只顯示認為同源的字；母語者沒看過。</li>
+      <li>發音用你裝置上的語音，品質和口音因裝置而不同；說明以河內北音為準。內建語音念單一聲調不一定準確，所以沒有做聽聲調練習。</li>
+      <li>拼寫的判分只看字母和記號，不會聽你的發音。</li>
+      <li>排程用 FSRS-6 的預設參數（ts-fsrs），目標是複習時約九成記得。</li>
+    </ul>
+  </section>
+
+  <section class="panel stack">
+    <h2>隱私</h2>
+    <ul class="stack">
+      <li>不用帳號，不收集任何資料，沒有分析工具，也不載入其他網站的檔案。</li>
+      <li>進度只存在這個瀏覽器（IndexedDB）。換裝置或換瀏覽器要用「匯出備份」和「匯入備份」。</li>
+      <li>Safari 在 7 天沒有使用這個網站時，可能清掉它的資料；iPhone 加到主畫面的網頁和 Safari 的進度分開存。請定期備份，並按「保護進度」。</li>
+      <li>朗讀用系統語音。只有線上語音的瀏覽器（例如 Edge 的線上越南語語音），要你同意後才會使用，因為文字會送到語音提供者。</li>
+    </ul>
+  </section>
+
+  <section class="panel stack">
+    <h2>安裝越南語語音</h2>
+    <dl class="stack">
+      <div><dt><b>iPhone、iPad</b></dt><dd>設定 &gt; 輔助使用 &gt; 朗讀內容 &gt; 聲音 &gt; 越南文，下載 Linh。</dd></div>
+      <div><dt><b>Mac</b></dt><dd>系統設定 &gt; 輔助使用 &gt; 朗讀內容 &gt; 系統聲音 &gt; 管理聲音，勾選越南文的 Linh。</dd></div>
+      <div><dt><b>Android</b></dt><dd>設定裡搜尋「文字轉語音」，在偏好的引擎裡安裝越南文語音資料。</dd></div>
+      <div><dt><b>Windows</b></dt><dd>設定 &gt; 時間與語言 &gt; 語音 &gt; 新增語音，安裝越南文。建議用 Edge。</dd></div>
+      <div><dt><b>Linux</b></dt><dd>安裝 espeak-ng 和 speech-dispatcher。</dd></div>
+    </dl>
+    <p class="small muted">裝好後請完全關掉瀏覽器再打開。</p>
+  </section>
+
+  <section class="panel stack">
+    <h2>鍵盤快捷鍵</h2>
+    <ul class="stack">
+      <li><span class="kbd">空白</span> 顯示答案、下一個、繼續</li>
+      <li><span class="kbd">1</span> 忘了，<span class="kbd">2</span> 記得</li>
+      <li><span class="kbd">1</span>–<span class="kbd">4</span> 選答案</li>
+      <li><span class="kbd">s</span> 再念一次（聽音題）</li>
+      <li><span class="kbd">Esc</span> 結束這一輪</li>
+    </ul>
+    <p class="small muted">單鍵快捷鍵可以在設定裡關掉。</p>
+  </section>
+
+  <section class="panel stack" id="sources">
+    <h2>資料來源和授權</h2>
+    <p>單字資料以 <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.zh-hant">CC BY-SA 4.0</a> 釋出，可以在相同授權下分享和改作，請註明出處。</p>
+    <ul class="stack">
+      <li>維基詞典（英文版、中文版），經 <a href="https://kaikki.org/">kaikki.org</a> 的 wiktextract 匯出，2026-10-30 取得，CC BY-SA 4.0 / GFDL。中文維基詞典的例句連到該詞的頁面，作者是維基詞典貢獻者。</li>
+      <li><a href="https://tatoeba.org/">Tatoeba</a> 越南語和中文句子（2026-10-30 匯出），CC BY 2.0 FR。每句都附句子編號和作者。</li>
+      <li><a href="https://github.com/ph0ngp/CVDICT">CVDICT</a>（版本 c379d90），CC BY-SA 4.0；以 AI 翻譯為主，作者人工檢查。</li>
+      <li><a href="https://www.unicode.org/charts/unihan.html">Unihan</a>（Unicode），Unicode-3.0 授權。</li>
+      <li>等級參考 OpenSubtitles v2018 的越南語詞頻：Lison, P. &amp; Tiedemann, J. (2016). OpenSubtitles2016: Extracting Large Parallel Corpora from Movie and TV Subtitles. LREC 2016。該資料沒有明確授權，網頁只用它估計等級，不含詞頻數字和名次。</li>
+      <li>等級也參考 <a href="https://github.com/IoeCmcomc/danh_sach_tan_suat">IoeCmcomc/danh_sach_tan_suat</a>（版本 47a71db），BSD-3-Clause。</li>
+      <li>聲調說明（調值、和國語台語的比較）是本專案自己寫的。</li>
+    </ul>
+    <h3>修改</h3>
+    <ul class="stack">
+      <li>中文意思多為 Claude 依詞典改寫或撰寫的草稿，還沒給母語者看過。</li>
+      <li>中文（含 Tatoeba 的中文句子）用 OpenCC s2twp 轉成台灣繁體，越南文統一成 NFC。</li>
+      <li>漢字：Claude 逐一審查 1,160 個，只顯示判斷為同源的 1,075 個，其中 12 個改正了原本的字；用法和中文不同的附說明。</li>
+      <li>等級是依詞頻和日常主題估計的 A1、A2、B1；網頁不含次數和名次。</li>
+    </ul>
+    <h3>程式</h3>
+    <ul class="stack">
+      <li><a href="https://github.com/open-spaced-repetition/ts-fsrs">ts-fsrs</a> 5.4.2，MIT（<a href="lib/ts-fsrs-LICENSE.txt">授權全文</a>）。</li>
+      <li><a href="https://phosphoricons.com/">Phosphor Icons</a>，MIT（<a href="icons/phosphor-LICENSE.txt">授權全文</a>）。</li>
+    </ul>
+  </section>
+  <p class="footer"><a href="./">回到練習</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,125 @@
+{
+ "version": "37520954ddf3",
+ "files": [
+  {
+   "url": "about.html",
+   "sha256": "b48a4e05398fd7b584eb5971295b2e38125dbdc624fd4380d65a16da9b0d3ff9"
+  },
+  {
+   "url": "css/app.css",
+   "sha256": "da222771e22a6641817ea9353b16fcf13f8a33b7d55978a001575f81c88117be"
+  },
+  {
+   "url": "icons/apple-touch-icon.png",
+   "sha256": "5fa47ab880517fc72897f14f6c94e7fb851cb9791e0dc053a3b6e72ebed2215a"
+  },
+  {
+   "url": "icons/favicon-32.png",
+   "sha256": "f00cb979d6ac329559a977ba5d4854d8aca7befcd885cca86fb1db023de689e4"
+  },
+  {
+   "url": "icons/icon-192.png",
+   "sha256": "e598f3f7dab7a0feeb2e54d74076070afad2a146c83d0730183247f490a58945"
+  },
+  {
+   "url": "icons/icon-512.png",
+   "sha256": "725639f2e0860a0436e48df21eafc592fa9395b194b5cf4a417056c3792746cf"
+  },
+  {
+   "url": "icons/icons.svg",
+   "sha256": "162691fbd41ab2e5bfa2da2c76ce33565014ad0f3dcc20e665888ec4273a94b4"
+  },
+  {
+   "url": "icons/phosphor-LICENSE.txt",
+   "sha256": "ddbe6082ec3cf979db47e5af549d2849c5d6182b3e005ef91ce1dbb9eb122f11"
+  },
+  {
+   "url": "index.html",
+   "sha256": "61f413e1c0929e30860858a10bd5362066a26a9f049b0f77aa68db1dc39d218e"
+  },
+  {
+   "url": "./",
+   "sha256": "61f413e1c0929e30860858a10bd5362066a26a9f049b0f77aa68db1dc39d218e"
+  },
+  {
+   "url": "js/app.js",
+   "sha256": "eb5a9b281aff00ed13b8986941f2fcc270cca0089127834a5130758ca1160b31"
+  },
+  {
+   "url": "js/day.js",
+   "sha256": "8e8ef17a69dfe3c9036eaaa44fa448af24c741e839df2a6b38fef79adb5a7c92"
+  },
+  {
+   "url": "js/info.js",
+   "sha256": "e5c21d2be259c58b97218662d05d5cf4c3e399695e6a98929056e8e68d7addbd"
+  },
+  {
+   "url": "js/match.js",
+   "sha256": "dd19191674bcf9fa91bd2a91ae550cc6865b05ea6656ab107b2c6dac60dfa97f"
+  },
+  {
+   "url": "js/plan.js",
+   "sha256": "1e1a22c7befa2f8634ff8c05313129e5d859506beb1a7aaaa800686280c5bd31"
+  },
+  {
+   "url": "js/practice.js",
+   "sha256": "6cfbb2e82b9f4be8147462dc825262d310f4e630863747b08249decee6d33ca6"
+  },
+  {
+   "url": "js/rand.js",
+   "sha256": "6eecf5dba9d75504a3d03242452c84a5e402a6f41968336c8db84e7ef859bfe6"
+  },
+  {
+   "url": "js/sched.js",
+   "sha256": "fa59f37aad0a6473982e9494d1e24157bd58aac861dbb20d76cbfc3d923f7e9d"
+  },
+  {
+   "url": "js/session.js",
+   "sha256": "a89e3a8ed23f50edbe4f7c5b0fc68256804df104505da4a4ed7c8058c06239d4"
+  },
+  {
+   "url": "js/speech.js",
+   "sha256": "c67b575c111a828914d69dda662b348f9979f114052b75918e0240e1bf72c2f6"
+  },
+  {
+   "url": "js/store.js",
+   "sha256": "8146555697fb334a38902392b2f4dd5196e87dc5f0e2fba245075337c37f397c"
+  },
+  {
+   "url": "js/text.js",
+   "sha256": "1c6d4694f72987c30900ad852a1f7c5e868d0c0d80a49c061df9dcb3369f1913"
+  },
+  {
+   "url": "js/ui.js",
+   "sha256": "f561645308c50b8bbc5103936b77ab83a59baeb2f6840e2ccb7371a36b576890"
+  },
+  {
+   "url": "lib/ts-fsrs-LICENSE.txt",
+   "sha256": "8b83a73dd2894ff553d6de6113064b3ad9dfad3f839837b61f3b183881131d01"
+  },
+  {
+   "url": "lib/ts-fsrs.js",
+   "sha256": "ad4a4b3b7e259fcbf02764454c8f9db4ea3bf5aae2f473198129ecb7728f1a19"
+  },
+  {
+   "url": "manifest.webmanifest",
+   "sha256": "5afc473b893a066f92c7db292cf9f3451fa0440efc7f3bf8bae6a7d7b29926d9"
+  },
+  {
+   "url": "words/a1.json",
+   "sha256": "d800aa1e8fd446445cc8046e899b7287efec8954468557d2939c5963c446ea7a"
+  },
+  {
+   "url": "words/a2.json",
+   "sha256": "83c8cb259ddf36819f0e5a4b79f6d702d66cbcc0fa062eea89f9df6e1d446f4d"
+  },
+  {
+   "url": "words/b1.json",
+   "sha256": "fb6e30b6db8ac827632329e13987ae653201629cbc10a73f9b364db243313cc5"
+  },
+  {
+   "url": "words/meta.json",
+   "sha256": "8d4c7615dff52cb03cb1b1b7faea8bc851689235a9d83456fdd233376132522c"
+  }
+ ]
+}
