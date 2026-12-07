@@ -8,7 +8,7 @@ export const FORMAT = 1;
 export const APP = 'nho-tu';
 const KINDS = new Set(['guess', 'quiz', 'recall', 'spell', 'extra']);
 export const DEFAULTS = { newPerDay: 10, startLevel: 'A1', rate: 0.9, autoplay: true, showHan: true, typing: null,
-  shortcuts: true, voice: null, allowOnline: false };
+  shortcuts: true, voice: null, allowOnline: false, skipped: [] }; // skipped: word ids ticked in the library, never changed in place
 
 export function validRecord(r) {
   return !!r && typeof r.id === 'string' && typeof r.item === 'string' && (r.card === 'r' || r.card === 'p')

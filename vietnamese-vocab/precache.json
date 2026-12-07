@@ -1,5 +1,5 @@
 {
- "version": "c1c9d67fa0b6",
+ "version": "4291eb237443",
  "files": [
   {
    "url": "about.html",
@@ -7,7 +7,7 @@
   },
   {
    "url": "css/app.css",
-   "sha256": "da222771e22a6641817ea9353b16fcf13f8a33b7d55978a001575f81c88117be"
+   "sha256": "737219b64e57785cfb19813df72d92cac9f650edadbb00b293dce6f0a6949220"
   },
   {
    "url": "icons/apple-touch-icon.png",
@@ -43,7 +43,7 @@
   },
   {
    "url": "js/app.js",
-   "sha256": "af08f4b40bb7e8812ab36d0945523b18e873ab20a46c7044b7ce09cc7146e6c1"
+   "sha256": "7531e2439de2ee54739c31f36bfa2e378f44895c5a81600f6dd3e99bfcf6604e"
   },
   {
    "url": "js/day.js",
@@ -59,11 +59,11 @@
   },
   {
    "url": "js/plan.js",
-   "sha256": "1e1a22c7befa2f8634ff8c05313129e5d859506beb1a7aaaa800686280c5bd31"
+   "sha256": "8fab4e10b52389ea5492711905f85dc2b03076c77802151618e0ff206d8a0505"
   },
   {
    "url": "js/practice.js",
-   "sha256": "6cfbb2e82b9f4be8147462dc825262d310f4e630863747b08249decee6d33ca6"
+   "sha256": "a758cd62b6f9965bd3ca0be00ca933c73c40b03b4a9f09133aa445993ba76a64"
   },
   {
    "url": "js/rand.js",
@@ -83,7 +83,7 @@
   },
   {
    "url": "js/store.js",
-   "sha256": "8146555697fb334a38902392b2f4dd5196e87dc5f0e2fba245075337c37f397c"
+   "sha256": "8061cde24ff0c18e2f29276ca32821d6aca6b83f50b53195f64a911b58f88340"
   },
   {
    "url": "js/text.js",

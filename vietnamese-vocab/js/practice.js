@@ -252,7 +252,7 @@ function seedFor(step) {
 
 function choiceView(app, step) {
   const item = step.item;
-  const opts = options(item, app.list, seedFor(step));
+  const opts = options(item, app.active(), seedFor(step)); // never a word ticked off in the library
   const listening = step.type !== 'check';
   const canHear = app.hasVoice();
   const showWord = !listening || P.view.revealed || !canHear;

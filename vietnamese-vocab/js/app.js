@@ -1,7 +1,7 @@
 // Nhớ từ: the page. Screens are rebuilt from state; routes live in the hash.
 import { h, icon, vi, bar, mount, announce, ask, fmtDate, touchFirst } from './ui.js';
 import { makeList, fold } from './text.js';
-import { todayPlan, dueCards, extraCandidates, LEVELS, NEW_CHOICES, EXTRA_ROUND } from './plan.js';
+import { todayPlan, dueCards, extraCandidates, activeList, LEVELS, NEW_CHOICES, EXTRA_ROUND } from './plan.js';
 import { apply, key, isDue } from './sched.js';
 import { dayOf, dayStart, DAY_MS } from './day.js';
 import { Store, newID, tabLock, DB_NAME } from './store.js';
@@ -167,6 +167,21 @@ app.saveAnswer = records => {
   }
 };
 
+// Words ticked in the library ("不再出現"). The settings hold a new array after each change, so the filtered list is
+// rebuilt only then; with nothing ticked it is the whole list, and every plan and choice stays as before.
+const skippedIDs = () => (Array.isArray(app.store.settings.skipped) ? app.store.settings.skipped : []);
+let active = null;
+app.active = () => {
+  const ids = skippedIDs();
+  if (active?.ids !== ids || active.list !== app.list) active = { ids, list: app.list, value: activeList(app.list, new Set(ids)) };
+  return active.value;
+};
+app.isSkipped = id => skippedIDs().includes(id);
+app.setSkipped = (id, on) => {
+  const ids = skippedIDs().filter(x => x !== id);
+  app.store.saveSettings({ skipped: on ? [...ids, id] : ids });
+};
+
 /** Marks the first finished round (for the bookmark and protect-progress tip). Returns true the first time. */
 app.finishRound = P => {
   if (!P || P.finished) return false;
@@ -176,12 +191,12 @@ app.finishRound = P => {
   return true;
 };
 
-const plan = () => todayPlan({ list: app.list, mems: app.store.mems, records: app.store.records, now: app.now(),
+const plan = () => todayPlan({ list: app.active(), mems: app.store.mems, records: app.store.records, now: app.now(),
   newPerDay: app.store.settings.newPerDay, startLevel: app.store.settings.startLevel });
 
 app.forecast = () => {
   const tomorrow = dayStart(dayOf(app.now()) + 1) + 8 * 36e5;
-  return dueCards(app.list, app.store.mems, tomorrow).length;
+  return dueCards(app.active(), app.store.mems, tomorrow).length;
 };
 
 function startToday() {
@@ -279,7 +294,9 @@ function homeView() {
     h('section.panel.levels', { 'aria-label': '各等級進度' }, LEVELS.map(level => {
       const all = app.list.byLevel[level];
       const n = all.filter(i => app.store.mems.has(key(i.id, 'r'))).length;
-      return h('div.level', h('div.spread', h('span', `${level}（估計）`), h('span.muted.small', `已學 ${num(n)}／${num(all.length)}`)), bar(n / all.length));
+      const off = all.length - app.active().byLevel[level].length;
+      return h('div.level', h('div.spread', h('span', `${level}（估計）`),
+        h('span.muted.small', `已學 ${num(n)}／${num(all.length)}${off ? `・不再出現 ${num(off)}` : ''}`)), bar(n / all.length));
     })),
     h('nav.panel.nav-list', { 'aria-label': '其他' },
       h('a', { href: '#/library', onclick: link('#/library') }, icon('books'), h('span', '單字庫'), h('span.muted.small', `${num(app.list.items.length)} 個詞`)),
@@ -324,6 +341,7 @@ function installHelp() {
 // MARK: library and word
 
 function status(item) {
+  if (app.isSkipped(item.id)) return { id: 'skip', label: '不再出現' };
   const r = app.store.mems.get(key(item.id, 'r'));
   if (!r) return { id: 'new', label: '未學' };
   return r.s >= SOLID ? { id: 'solid', label: '記穩' } : { id: 'learning', label: '學習中' };
@@ -349,7 +367,9 @@ function libraryView() {
     h('div.search', icon('magnifying-glass'), input),
     h('div.filters', select('等級', 'level', [['', '全部'], ...LEVELS.map(l => [l, l])]),
       select('主題', 'topic', [['', '全部'], ...app.meta.topics.map(t => [t, t])]),
-      select('狀態', 'status', [['', '全部'], ['new', '未學'], ['learning', '學習中'], ['solid', '記穩']])),
+      select('狀態', 'status', [['', '全部'], ['new', '未學'], ['learning', '學習中'], ['solid', '記穩'], ['skip', '不再出現']])),
+    storageNote(),
+    h('p.small.muted', '勾選右邊的方塊，這個詞就不會再出現在練習裡：新詞、複習、額外練習和選項都不出。取消勾選就恢復，原本的進度還在。'),
     count, results, more);
   draw();
   return page;
@@ -375,9 +395,20 @@ export function searchWords(L, list = app.list, statusOf = status) {
 }
 
 function row(item) {
-  const st = status(item);
-  return h('li', h('a', { href: `#/word/${encodeURIComponent(item.id)}`, onclick: link(`#/word/${encodeURIComponent(item.id)}`) },
-    vi(item.word, 'w'), h('span.m', item.meaning), h('span.s', h('span', h('i', { class: `dot ${st.id}` }), ' ', st.label), h('span', item.level))));
+  const href = `#/word/${encodeURIComponent(item.id)}`;
+  const side = h('span.s');
+  const li = h('li.word', h('a', { href, onclick: link(href) }, vi(item.word, 'w'), h('span.m', item.meaning), side));
+  // Only this row changes: the list is not redrawn under the finger, even when the word no longer fits the filter.
+  const paint = () => {
+    const st = status(item);
+    li.classList.toggle('skipped', st.id === 'skip');
+    side.replaceChildren(h('span', h('i', { class: `dot ${st.id}` }), ' ', st.label), h('span', item.level));
+  };
+  const box = h('input', { type: 'checkbox', checked: app.isSkipped(item.id), 'aria-label': `${item.word}：不再出現在練習`,
+    onchange: e => { app.setSkipped(item.id, e.target.checked); paint(); } });
+  li.append(h('label.tick', { title: '不再出現在練習' }, box));
+  paint();
+  return li;
 }
 
 function backButton(hash = null) {
@@ -387,7 +418,9 @@ function backButton(hash = null) {
 function wordView(id) {
   const item = app.list.byID.get(id);
   if (!item) return h('div.page', h('header.topbar', backButton('#/library'), h('h1', '找不到這個詞')));
-  const st = status(item);
+  const stateLine = h('p');
+  const paintState = () => { const st = status(item); stateLine.replaceChildren(h('i', { class: `dot ${st.id}` }), ' ', st.label); };
+  paintState();
   const r = app.store.mems.get(key(id, 'r')), p = app.store.mems.get(key(id, 'p'));
   const next = m => m ? (isDue(m, app.now()) ? '今天' : fmtDate(Math.max(dayStart(m.due), m.after ?? 0))) : null;
   const hints = hanoiHints(item.word);
@@ -400,15 +433,18 @@ function wordView(id) {
     h('section.panel.stack', h('h2', '聲調'), toneView(app, item),
       hints.length ? h('div.stack', h('h3', '北音提示'), hints.map(x => h('p.small', x))) : null),
     h('section.panel.stack', h('h2', '南北用法'), h('p', regionText(item))),
-    h('section.panel.stack', h('h2', '我的進度'), h('p', h('i', { class: `dot ${st.id}` }), ' ', st.label),
+    h('section.panel.stack', h('h2', '我的進度'), stateLine,
       r ? h('p.small.muted', `認得卡下次複習：${next(r)}`) : null,
-      p ? h('p.small.muted', `拼寫卡下次複習：${next(p)}`) : null));
+      p ? h('p.small.muted', `拼寫卡下次複習：${next(p)}`) : null,
+      h('label.setting', h('span.label', h('span', '不再出現在練習'), h('small', '新詞、複習、額外練習和選項都不出這個詞。關掉就恢復，進度還在。')),
+        h('input.switch', { type: 'checkbox', role: 'switch', checked: app.isSkipped(id),
+          onchange: e => { app.setSkipped(id, e.target.checked); paintState(); } }))));
 }
 
 // MARK: extra practice
 
 function extraView() {
-  const ctx = { list: app.list, mems: app.store.mems, records: app.store.records, now: app.now() };
+  const ctx = { list: app.active(), mems: app.store.mems, records: app.store.records, now: app.now() };
   const state = { level: '', topic: '' };
   const begin = set => {
     const words = extraCandidates(set, ctx).slice(0, EXTRA_ROUND);

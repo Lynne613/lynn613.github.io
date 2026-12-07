@@ -13,6 +13,18 @@ export const SPELL_WINS = 2, SPELL_STABILITY = 21; // days
 export const EXTRA_ROUND = 10, MISTAKE_DAYS = 7;
 const INTRO = new Set(['quiz', 'guess']);
 
+/**
+ * The list without the words the learner ticked in the library ("不再出現"): no new word, review, extra practice or
+ * choice is taken from them. Their memories are kept, so unticking brings a word back where it was. byID stays whole.
+ */
+export function activeList(list, skip) {
+  if (!skip?.size) return list;
+  const keep = item => !skip.has(item.id);
+  const byLevel = {};
+  for (const [level, items] of Object.entries(list.byLevel)) byLevel[level] = items.filter(keep);
+  return { items: list.items.filter(keep), byID: list.byID, byLevel };
+}
+
 /** The spelling card joins after two right scheduled reading reviews and 21 days of stability. Not for Southern-only words. */
 export const spellReady = (item, r) => item.region !== 'south' && !!r && r.wins >= SPELL_WINS && r.s >= SPELL_STABILITY;
 
